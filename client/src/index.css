@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Guitar Tool — Dark charcoal surfaces, amber/gold accent */
+    /* Background layers */
+    --background: 220 13% 9%;
+    --foreground: 40 12% 88%;
+
+    --card: 220 13% 11%;
+    --card-foreground: 40 12% 88%;
+
+    --popover: 220 13% 11%;
+    --popover-foreground: 40 12% 88%;
+
+    /* Amber/gold accent */
+    --primary: 38 90% 52%;
+    --primary-foreground: 220 13% 9%;
+
+    --secondary: 220 10% 18%;
+    --secondary-foreground: 40 12% 80%;
+
+    --muted: 220 10% 16%;
+    --muted-foreground: 220 6% 54%;
+
+    --accent: 38 70% 30%;
+    --accent-foreground: 38 90% 85%;
+
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 220 10% 20%;
+    --input: 220 10% 18%;
+    --ring: 38 90% 52%;
+
+    --radius: 0.5rem;
+
+    /* Custom tokens */
+    --color-amber: #f59e0b;
+    --color-amber-dim: #d97706;
+    --color-amber-glow: rgba(245, 158, 11, 0.15);
+    --color-surface-1: hsl(220, 13%, 11%);
+    --color-surface-2: hsl(220, 12%, 14%);
+    --color-surface-3: hsl(220, 11%, 18%);
+    --color-border: hsl(220, 10%, 22%);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Satoshi', 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Guitar string divider */
+.string-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-amber), transparent);
+  opacity: 0.25;
+}
+
+/* Amber glow on focused inputs */
+input:focus, select:focus, textarea:focus {
+  box-shadow: 0 0 0 1px var(--color-amber), 0 0 12px var(--color-amber-glow);
+}
+
+/* Preset card hover */
+.preset-card {
+  transition: all 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+.preset-card:hover {
+  border-color: var(--color-amber);
+  box-shadow: 0 0 16px var(--color-amber-glow);
+}
+.preset-card.active {
+  border-color: var(--color-amber);
+  background: hsl(38, 40%, 12%);
+  box-shadow: 0 0 20px var(--color-amber-glow);
+}
+
+/* Timeline bar cells */
+.bar-cell {
+  transition: all 120ms ease;
+}
+.bar-cell:hover {
+  opacity: 0.85;
+}
+
+/* Slider amber thumb */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 5px;
+  border-radius: 3px;
+  background: hsl(220, 10%, 30%);
+  outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--color-amber);
+  cursor: pointer;
+  box-shadow: 0 0 6px var(--color-amber-glow);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--color-amber);
+  cursor: pointer;
+  border: none;
+}
+
+/* Download button glow */
+.download-btn {
+  position: relative;
+  overflow: hidden;
+  transition: all 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.download-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, transparent 60%);
+  pointer-events: none;
+}
+.download-btn:hover {
+  box-shadow: 0 0 24px rgba(245, 158, 11, 0.4);
+  transform: translateY(-1px);
+}
+.download-btn:active {
+  transform: translateY(0);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: hsl(220, 13%, 9%); }
+::-webkit-scrollbar-thumb { background: hsl(220, 10%, 28%); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-amber); }
